@@ -348,6 +348,24 @@
   .proj-link{ font-family:var(--font-mono); font-size:.78rem; color:var(--amber); display:inline-flex; align-items:center; gap:6px; }
   .proj-link .arrow{ transition:transform .2s ease; }
   .proj-card:hover .proj-link .arrow{ transform:translateX(4px); }
+  .proj-num{ font-family:var(--font-mono); font-size:.68rem; color:var(--amber); letter-spacing:.08em; margin-bottom:6px; }
+  .proj-body .proj-ctx{ flex:0; margin-bottom:10px; }
+  .proj-did{ list-style:none; margin:0 0 12px; padding:0; font-size:.82rem; color:var(--line-dim); }
+  .proj-did li{ position:relative; padding-left:14px; margin-bottom:4px; }
+  .proj-did li::before{ content:"›"; position:absolute; left:0; color:var(--amber); }
+  .proj-result{ border:1px dashed var(--amber-line); border-radius:3px; padding:8px 10px; margin:auto 0 14px; font-size:.8rem; color:var(--line); }
+  .proj-result b{ color:var(--amber); font-family:var(--font-mono); font-size:.68rem; letter-spacing:.06em; display:block; margin-bottom:3px; }
+  .proj-card.no-link:hover{ transform:none; }
+  .proj-link.muted{ color:var(--line-dim); }
+
+  /* BILAN */
+  .bilan-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  @media (max-width:900px){ .bilan-grid{ grid-template-columns:1fr; } }
+  .bilan-card{ border:1px solid var(--line-faint); border-radius:4px; padding:18px 20px; background:rgba(215,237,249,0.02); }
+  .bilan-card h3{ font-family:var(--font-display); font-size:1.02rem; margin:0 0 10px; color:var(--amber); }
+  .bilan-card ul{ margin:0; padding-left:18px; font-size:.86rem; color:var(--line-dim); }
+  .bilan-card li{ margin-bottom:6px; }
+  .bilan-card li strong{ color:var(--line); font-weight:600; }
 
   /* CONTACT / TITLE BLOCK */
   .titleblock{
@@ -395,7 +413,8 @@
       <li><a href="#layers" data-nav>A-02 Compétences</a></li>
       <li><a href="#parcours" data-nav>A-03 Parcours</a></li>
       <li><a href="#projets" data-nav>A-04 Projets</a></li>
-      <li><a href="#contact" data-nav>A-05 Contact</a></li>
+      <li><a href="#bilan" data-nav>A-05 Bilan</a></li>
+      <li><a href="#contact" data-nav>A-06 Contact</a></li>
     </ul>
   </div>
 </header>
@@ -477,7 +496,7 @@
           <div>
             <span class="layer-name">Fondations — Python</span>
             <div class="layer-desc">Le langage porteur de tous mes projets, du script au pipeline.</div>
-            <div class="layer-tags">Python · scripts · automatisation</div>
+            <div class="layer-tags">Python · pandas · Polars · SQL · scripts · automatisation</div>
           </div>
         </li>
         <li class="layer-item active" data-layer="structure">
@@ -485,7 +504,7 @@
           <div>
             <span class="layer-name">Structure — Versioning &amp; CI/CD</span>
             <div class="layer-desc">Le squelette qui garantit qu'un projet tient dans la durée.</div>
-            <div class="layer-tags">GitHub · CI/CD</div>
+            <div class="layer-tags">Git / GitHub · CI/CD (GitHub Actions) · pytest · Docker · Terraform</div>
           </div>
         </li>
         <li class="layer-item active" data-layer="systems">
@@ -493,7 +512,7 @@
           <div>
             <span class="layer-name">Systèmes — Cloud &amp; entrepôts de données</span>
             <div class="layer-desc">L'infrastructure qui fait circuler la donnée.</div>
-            <div class="layer-tags">Microsoft Azure · Snowflake</div>
+            <div class="layer-tags">Azure · AWS · Snowflake · PostgreSQL · MongoDB · DuckDB · Kafka / Redpanda · Spark · Kestra · Dagster · dbt · Airbyte</div>
           </div>
         </li>
         <li class="layer-item active" data-layer="ia">
@@ -501,7 +520,7 @@
           <div>
             <span class="layer-name">Intelligence Artificielle</span>
             <div class="layer-desc">Le cœur de mon alternance actuelle.</div>
-            <div class="layer-tags">IA générative · Machine Learning</div>
+            <div class="layer-tags">IA générative · RAG (LangChain, Mistral, FAISS) · Machine Learning · BentoML</div>
           </div>
         </li>
         <li class="layer-item active" data-layer="finishing">
@@ -509,7 +528,7 @@
           <div>
             <span class="layer-name">Finitions — Analyse &amp; visualisation</span>
             <div class="layer-desc">Là où la donnée devient lisible et utile.</div>
-            <div class="layer-tags">Dataiku · Jupyter Notebook</div>
+            <div class="layer-tags">Dataiku · Jupyter · Power BI · Tableau · Grafana · Streamlit</div>
           </div>
         </li>
       </ul>
@@ -700,56 +719,131 @@
     <h2 class="title">Dossiers de projets</h2>
     <div class="proj-grid">
 
+      <div class="proj-card no-link">
+        <div class="proj-body">
+          <div class="proj-num">P13 · Gestion de projet</div>
+          <h3>MVP d'un chatbot culturel — Puls-Events</h3>
+          <p class="proj-ctx">Faire passer le chatbot RAG du projet 11 du prototype à un produit ouvert au public, scalable et déployé dans le cloud.</p>
+          <ul class="proj-did"><li>Analyse des besoins, utilisateurs et cas d'usage</li><li>Architecture AWS scalable : API en autoscaling, PostgreSQL + pgvector, monitoring</li><li>Comparatif noté de 4 fournisseurs cloud, backlog priorisé, planning en sprints</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>16 fonctionnalités priorisées · build ≈ 60 k€ · ≈ 2 800 €/mois pour 10 000 utilisateurs</div>
+          <div class="proj-tags"><span>AWS</span><span>Architecture</span><span>Backlog</span><span>Chiffrage</span></div>
+          <span class="proj-link muted">Livrables : rapport, backlog, présentation</span>
+        </div>
+      </div>
+
+      <a class="proj-card" href="https://github.com/mcourte/DE_Projet_12" target="_blank" rel="noopener">
+        <div class="proj-body">
+          <div class="proj-num">P12 · Pipeline de bout en bout</div>
+          <h3>Avantages sportifs des salariés</h3>
+          <p class="proj-ctx">POC pour tester un système de primes sportives et calculer son impact financier, à partir de données RH et d'activités.</p>
+          <ul class="proj-did"><li>Architecture médaillon bronze / silver / gold avec dbt et DuckDB</li><li>Orchestration quotidienne avec Dagster, notifications NATS → Slack</li><li>Données RH chiffrées (pgcrypto), journal d'audit, monitoring Grafana</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>78 tests unitaires + tests dbt · simulation de l'historique selon le taux de prime · rapport Power BI</div>
+          <div class="proj-tags"><span>dbt</span><span>DuckDB</span><span>Dagster</span><span>PostgreSQL</span><span>Grafana</span><span>Power BI</span></div>
+          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
+        </div>
+      </a>
+
       <a class="proj-card" href="https://github.com/mcourte/DE_Projet_11" target="_blank" rel="noopener">
         <div class="proj-body">
-          <h3>Système RAG — Chatbot municipal</h3>
-          <p>Assistant IA propulsé par LangChain
-Système Retrieval-Augmented Generation complet : nettoyage des données, base vectorielle Faiss, intégration LLM Mistral et interface de chat.
-</p>
-          <div class="proj-tags"><span>LangChain · Mistral · Faiss</span></div>
+          <div class="proj-num">P11 · IA générative</div>
+          <h3>POC chatbot RAG d'événements culturels</h3>
+          <p class="proj-ctx">Prouver qu'un assistant peut recommander des événements culturels à partir des données Open Agenda.</p>
+          <ul class="proj-did"><li>Collecte via l'API Open Agenda, nettoyage et filtrage (moins d'un an)</li><li>Découpage en chunks de 512 tokens, embeddings Mistral, index FAISS</li><li>Chaîne LangChain + Mistral, interface de chat Streamlit</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>Chatbot fonctionnel sur Rennes · 7 tests de qualité des données · évaluation automatique sur 20 questions</div>
+          <div class="proj-tags"><span>LangChain</span><span>Mistral</span><span>FAISS</span><span>Streamlit</span></div>
+          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj-card" href="https://github.com/mcourte/DE_Projet_10" target="_blank" rel="noopener">
+        <div class="proj-body">
+          <div class="proj-num">P10 · Orchestration</div>
+          <h3>Pipeline mensuel automatisé — BottleNeck</h3>
+          <p class="proj-ctx">Remplacer la consolidation manuelle de 3 fichiers (ERP, site web, liaison) d'un caviste en ligne par un pipeline planifié.</p>
+          <ul class="proj-did"><li>Flows Kestra lancés le 15 de chaque mois, un test après chaque transformation</li><li>Classification des vins premium par z-score, rapport Excel multi-onglets</li><li>Tolérance aux pannes : retry exponentiel et bascule CSV</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>714 produits consolidés · 30 vins millésimés détectés · CA 70 568,60 € · 39 tests pytest + 8 tests SQL · ≈ 2 s</div>
+          <div class="proj-tags"><span>Kestra</span><span>DuckDB</span><span>SQL</span><span>Docker</span></div>
+          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj-card" href="https://github.com/mcourte/DE_Projet_9" target="_blank" rel="noopener">
+        <div class="proj-body">
+          <div class="proj-num">P9 · Streaming</div>
+          <h3>Tickets clients en temps réel — InduTech</h3>
+          <p class="proj-ctx">POC d'analyse en temps réel des tickets du support client.</p>
+          <ul class="proj-did"><li>Producteur Python → broker Redpanda (compatible Kafka)</li><li>PySpark Structured Streaming : enrichissement et agrégation par fenêtres d'1 minute</li><li>Écriture dans MySQL avec retry, copie Parquet pour l'analyse</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>Tickets traités en continu · agrégats par type mis à jour chaque minute · stack conteneurisée</div>
+          <div class="proj-tags"><span>Redpanda</span><span>Spark</span><span>MySQL</span><span>Docker</span></div>
+          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj-card" href="https://github.com/mcourte/DE_Projet_8" target="_blank" rel="noopener">
+        <div class="proj-body">
+          <div class="proj-num">P8 · ETL & NoSQL</div>
+          <h3>Référentiel de stations météo</h3>
+          <p class="proj-ctx">Migrer et fiabiliser le référentiel de stations météo d'InfoClimat vers une base hautement disponible.</p>
+          <ul class="proj-did"><li>Extraction Airbyte vers AWS S3, nettoyage en Python</li><li>Stockage MongoDB en replica set (tolérance aux pannes)</li><li>Scripts d'audit : intégrité, temps d'accès, réplication</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>1 157 lignes brutes → 4 stations de référence · 0 % d'erreur · accès moyen 45,56 ms</div>
+          <div class="proj-tags"><span>Airbyte</span><span>AWS S3</span><span>MongoDB</span><span>Docker</span></div>
+          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj-card" href="https://github.com/mcourte/DE_Projet_7" target="_blank" rel="noopener">
+        <div class="proj-body">
+          <div class="proj-num">P7 · NoSQL & BI</div>
+          <h3>Analyse des logements Airbnb</h3>
+          <p class="proj-ctx">Produire des indicateurs sur les locations de courte durée à Paris et Lyon.</p>
+          <ul class="proj-did"><li>Extraction depuis MongoDB et transformations avec Polars</li><li>Calcul du taux d'occupation et de la note médiane des avis</li><li>Fichier analytique publié dans Tableau Cloud</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>Jeu de données combiné prêt pour la BI · tableaux de bord Tableau</div>
+          <div class="proj-tags"><span>MongoDB</span><span>Polars</span><span>Tableau</span></div>
+          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj-card" href="https://github.com/mcourte/DE_Projet_6" target="_blank" rel="noopener">
+        <div class="proj-body">
+          <div class="proj-num">P6 · Machine Learning</div>
+          <h3>Prédiction de la consommation énergétique</h3>
+          <p class="proj-ctx">Prédire la consommation et les émissions de CO2 des bâtiments de Seattle pour cibler les rénovations.</p>
+          <ul class="proj-did"><li>Analyse exploratoire et sélection d'un modèle Gradient Boosting</li><li>API de prédiction BentoML avec validation des entrées (Pydantic)</li><li>Déploiement conteneurisé sur Azure</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>API en ligne · entrées invalides rejetées automatiquement · build Docker dans le cloud</div>
+          <div class="proj-tags"><span>Gradient Boosting</span><span>BentoML</span><span>Azure</span><span>Docker</span></div>
+          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="proj-card" href="https://github.com/mcourte/DE_Projet_5" target="_blank" rel="noopener">
+        <div class="proj-body">
+          <div class="proj-num">P5 · Stockage sécurisé</div>
+          <h3>Migration de données médicales vers MongoDB</h3>
+          <p class="proj-ctx">Migrer un jeu de données patients vers une base scalable, portable et sécurisée.</p>
+          <ul class="proj-did"><li>Nettoyage et dédoublonnage du fichier source avec pandas</li><li>Migration automatisée vers MongoDB, conteneurisée avec Docker</li><li>Rôles utilisateurs et mots de passe hachés</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>Migration reproductible en une commande · tests automatisés (pytest, mongomock)</div>
+          <div class="proj-tags"><span>MongoDB</span><span>Python</span><span>Docker</span><span>pytest</span></div>
           <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
         </div>
       </a>
 
       <a class="proj-card" href="https://github.com/mcourte/DE_Projet2" target="_blank" rel="noopener">
         <div class="proj-body">
-          <h3>Prédiction de consommation énergétique</h3>
-          <p>Modèle prédictif pour la transition énergétique
-Entraînement et évaluation d'un modèle ML pour accompagner une ville vers la neutralité carbone, résultats exposés via une API.</p>
-          <div class="proj-tags"><span>Python · Machine Learning · API</span></div>
+          <div class="proj-num">P2 · Analyse de données</div>
+          <h3>Systèmes éducatifs dans le monde</h3>
+          <p class="proj-ctx">Pré-analyser les données éducatives de la Banque mondiale pour orienter une expansion internationale.</p>
+          <ul class="proj-did"><li>Exploration des jeux de données (pays, séries, indicateurs)</li><li>Nettoyage : valeurs manquantes, colonnes vides, doublons</li><li>Sélection des indicateurs utiles à la décision</li></ul>
+          <div class="proj-result"><b>RÉSULTAT</b>Jeux de données nettoyés et documentés · indicateurs sélectionnés</div>
+          <div class="proj-tags"><span>Python</span><span>pandas</span><span>Jupyter</span></div>
           <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
         </div>
       </a>
-      <a class="proj-card" href="https://github.com/mcourte/DE_Projet_10" target="_blank" rel="noopener">
-        <div class="proj-body">
-          <h3>Pipeline d'orchestration des flux</h3>
-          <p>Automatisation avec Kestra
-Conception et automatisation d'un pipeline de flux de données pour une entreprise du secteur technologique, avec tests de validation avant mise en production.</p>
-          <div class="proj-tags"><span>Kestra · DuckDB· Data Pipeline</span></div>
-          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
-        </div>
-      </a>
-            <a class="proj-card" href="https://github.com/mcourte/DE_Projet_8" target="_blank" rel="noopener">
-        <div class="proj-body">
-          <h3>Infrastructure de données</h3>
-<p>Construction d'un système complet de gestion des données, de la modélisation au test de fonctionnalité.</p>
-          <div class="proj-tags"><span>SGBD · Tests · Data Governance</span></div>
-          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
-        </div>
-      </a>
-                  <a class="proj-card" href="https://github.com/mcourte/DE_Projet_9" target="_blank" rel="noopener">
-        <div class="proj-body">
-          <h3>Infrastructure cloud</h3>
-<p>Architecture data scalable
-Modélisation d'une infrastructure cloud : sélection des composants, transformation et chargement des données.</p>
-          <div class="proj-tags"><span>Cloud · Spark · Architecture</span></div>
-          <span class="proj-link">Voir le projet <span class="arrow">→</span></span>
-        </div>
-      </a>
+
       <a class="proj-card" href="https://github.com/mcourte" target="_blank" rel="noopener">
         <div class="proj-body">
+          <div class="proj-num">Et aussi</div>
           <h3>Tous mes projets</h3>
-          <p>Le reste de mes travaux sur GitHub : API REST, analyses de données, applications en ligne de commande.</p>
+          <p>Le reste de mes travaux sur GitHub : API REST Django, analyses de données, applications en ligne de commande, outil de veille IA.</p>
           <div class="proj-tags"><span>REST API</span><span>Data</span><span>CLI</span></div>
           <span class="proj-link">Voir le profil GitHub <span class="arrow">→</span></span>
         </div>
@@ -759,10 +853,45 @@ Modélisation d'une infrastructure cloud : sélection des composants, transforma
   </div>
 </section>
 
+<!-- BILAN -->
+<section id="bilan">
+  <div class="container fade-up">
+    <p class="eyebrow">05 — bilan</p>
+    <h2 class="title">Ce que le parcours m'a appris</h2>
+    <div class="bilan-grid">
+      <div class="bilan-card">
+        <h3>Compétences acquises</h3>
+        <ul>
+          <li><strong>Construire des pipelines fiables</strong> : batch (Kestra, dbt, Dagster) et temps réel (Redpanda, Spark), avec des tests à chaque étape.</li>
+          <li><strong>Choisir le bon stockage</strong> : relationnel, NoSQL, entrepôt analytique ou base vectorielle selon l'usage.</li>
+          <li><strong>Industrialiser</strong> : Docker, CI/CD, monitoring, gestion des erreurs et des reprises.</li>
+          <li><strong>Mener un projet data</strong> : besoins, architecture, backlog, planning, coûts et risques.</li>
+        </ul>
+      </div>
+      <div class="bilan-card">
+        <h3>Ce que je retiens</h3>
+        <ul>
+          <li><strong>La qualité des données d'abord</strong> : le nettoyage et les tests représentent une grande part du travail, et ce sont eux qui rendent un résultat fiable.</li>
+          <li><strong>Simple avant sophistiqué</strong> : une architecture simple, bien testée et documentée, vaut mieux qu'un empilement d'outils.</li>
+          <li><strong>Mesurer</strong> : un résultat chiffré (volumes, temps de réponse, tests) rend un projet crédible et comparable.</li>
+        </ul>
+      </div>
+      <div class="bilan-card">
+        <h3>À approfondir</h3>
+        <ul>
+          <li><strong>IA générative en production</strong> : optimisation des index vectoriels, agents, évaluation et observabilité des LLM.</li>
+          <li><strong>Infrastructure as Code</strong> : Terraform sur Azure et AWS.</li>
+          <li><strong>Gouvernance des données</strong> : catalogue, lignage, conformité RGPD.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="container fade-up">
-    <p class="eyebrow">05 — contact</p>
+    <p class="eyebrow">06 — contact</p>
     <h2 class="title">Cartouche de contact</h2>
 
     <div class="titleblock">
